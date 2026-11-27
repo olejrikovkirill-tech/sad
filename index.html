@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Учебный ритм · Расписание</title>
+<style>
+:root{--bg:#f2f5fa;--panel:#fff;--text:#17253c;--muted:#63718a;--line:#e0e6f0;--accent:#4e55dc;--soft:#eeefff;--bad:#b72f49;--shadow:0 8px 35px #1c294409}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#101624;--panel:#192235;--text:#e7edf9;--muted:#a6b3cb;--line:#303d55;--accent:#a6a9ff;--soft:#2b3057;--bad:#ff9eb0;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 14px}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.5;cursor:wait}.primary{background:#5156dc;color:#fff;border-color:#5156dc}.primary:hover{color:white;background:#4247c2}.danger{color:var(--bad)}input,select,textarea{width:100%;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}label{display:block;font-size:13px;color:var(--muted)}label input,label select,label textarea{margin-top:5px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:20px}h3{font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.hidden,[hidden]{display:none!important}.wrap{max-width:1440px;margin:auto;padding:26px 32px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:#5156dc;color:#fff;display:grid;place-items:center;font-size:23px}.top{border-bottom:1px solid var(--line);background:var(--panel)}.top .wrap{padding-top:16px;padding-bottom:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px}.nav{display:flex;gap:7px;margin:24px 0}.nav button{border:0;background:transparent}.nav button.active{background:var(--soft);color:var(--accent);font-weight:650}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.stat{background:var(--panel);padding:18px 22px;border:1px solid var(--line);border-radius:13px}.stat strong{display:block;font-size:29px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{color:var(--muted);font-size:12px;font-weight:600;background:var(--bg)}td,th{padding:14px 12px;border-bottom:1px solid var(--line)}td{font-size:14px}.badge{display:inline-block;background:var(--soft);color:var(--accent);border-radius:7px;padding:3px 8px;font-size:12px}.cancelled{opacity:.65}.empty{text-align:center;padding:48px 20px;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.list-item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.login{max-width:440px;margin:8vh auto;padding:0 20px}.login .brand{margin-bottom:28px}.login label{margin-top:15px}.login button[type=submit]{width:100%;margin-top:20px}.error{color:var(--bad);font-size:14px;margin-top:12px;white-space:pre-line}.note{padding:12px 15px;background:var(--soft);border-radius:10px;color:var(--muted);font-size:13px;margin:15px 0}dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:25px;width:min(610px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 100px #0004}dialog::backdrop{background:#0b143580;backdrop-filter:blur(3px)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.span2{grid-column:1/-1}.toast{position:fixed;bottom:25px;right:25px;background:var(--text);color:var(--panel);padding:14px 20px;border-radius:12px;max-width:90vw;z-index:10;box-shadow:var(--shadow)}footer{color:var(--muted);font-size:12px;margin:24px 0}.actions{display:flex;gap:6px}.actions button{padding:5px 9px;font-size:12px}.print-title{display:none}#userLabel{max-width:300px}#connection{color:var(--bad);font-size:13px}
+@media(max-width:800px){.wrap{padding:18px 16px}.filters{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.top .wrap{gap:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}h1{font-size:23px}.top .brand{font-size:16px}#userLabel{display:none}.card{padding:16px}.nav{overflow:auto}.nav button{white-space:nowrap}}
+@media(max-width:450px){.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}.filters{gap:10px}.filters label{font-size:12px}.stats{grid-template-columns:1fr 1fr 1fr}.stat .muted{font-size:11px}.stat strong{font-size:22px}.brand{font-size:17px}}
+@media print{body,body.dark{--bg:#fff;--panel:#fff;--text:#000;--muted:#444;--line:#ddd;background:#fff;color:#000;font-size:10pt}.top,.nav,.no-print,.stats,footer,dialog,.toast,#refsView,#usersView,#auditView,#authView{display:none!important}#app,#scheduleView{display:block!important}.wrap{max-width:none;padding:0}.card{padding:0;border:0;box-shadow:none}.table-wrap{overflow:visible}table{white-space:normal}td,th{padding:8px;font-size:9pt}.print-title{display:block;margin:15px 0}.actions-column{display:none!important}thead{display:table-header-group}tr{break-inside:avoid}@page{size:A4 landscape;margin:12mm}}
+</style></head><body>
+<section id="authView" class="login"><div class="brand"><span class="logo">▦</span>Учебный ритм</div><div class="card"><h1 id="authTitle">Вход в систему</h1><p class="muted" id="authHint">Расписание занятий в одном месте</p><form id="authForm"><label id="setupName" hidden>Ваше имя<input name="name" maxlength="120" autocomplete="name"></label><label>Логин<input name="login" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]{3,40}" autocomplete="username"></label><label>Пароль<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label><p id="authError" class="error" role="alert"></p><button class="primary" type="submit">Войти</button></form><div id="setupHint" class="note" hidden>Первый запуск: создайте администратора. Пароль — минимум 10 символов. Демо-учётных записей нет.</div></div><p class="muted small">Автономная работа (HTML + LocalStorage, без сервера)</p></section>
+<div id="app" hidden><header class="top"><div class="wrap row between"><div class="brand"><span class="logo">▦</span>Учебный ритм</div><div class="row"><span id="userLabel" class="small muted"></span><button id="themeBtn" title="Сменить тему" aria-label="Сменить тему">◐</button><button id="passwordBtn">Пароль</button><button id="logoutBtn">Выйти</button></div></div></header><main class="wrap"><nav class="nav" aria-label="Разделы"><button data-view="schedule" class="active">Расписание</button><button data-view="refs" class="edit-only">Справочники</button><button data-view="users" class="admin-only">Пользователи</button><button data-view="audit" class="edit-only">Журнал</button></nav><div id="connection" role="status"></div>
+<section id="scheduleView"><div class="row between no-print"><div><p class="small muted">УЧЕБНЫЙ ПРОЦЕСС</p><h1>Расписание занятий</h1></div><div class="row"><button id="refreshBtn">Обновить</button><button id="printBtn" class="edit-only">Печать / PDF</button><button id="icsBtn" class="edit-only">Календарь .ics</button><button id="jsonBtn" class="edit-only">JSON</button><button id="addLesson" class="primary edit-only">+ Занятие</button></div></div><div class="stats"><div class="stat"><span class="muted small">Занятий в выборке</span><strong id="statLessons">0</strong></div><div class="stat"><span class="muted small">Учебных групп</span><strong id="statGroups">0</strong></div><div class="stat"><span class="muted small">Аудиторий</span><strong id="statRooms">0</strong></div></div>
+<div class="card no-print"><div class="row between"><h3>Период и фильтры</h3><div class="row"><button id="prevWeek" aria-label="Предыдущая неделя">←</button><button id="thisWeek">Текущая неделя</button><button id="nextWeek" aria-label="Следующая неделя">→</button><button id="todayBtn">Сегодня</button><button id="resetFilters">Сбросить</button></div></div><div class="filters"><label>С даты<input type="date" id="fromDate"></label><label>По дату<input type="date" id="toDate"></label><label>Группа<select id="filterGroup"></select></label><label>Преподаватель<select id="filterTeacher"></select></label><label>Аудитория<select id="filterRoom"></select></label><label>Дисциплина<select id="filterSubject"></select></label><label>Статус<select id="filterStatus"><option value="">Все</option><option value="planned">Запланировано</option><option value="cancelled">Отменено</option></select></label><label>Поиск<input type="search" id="search" placeholder="Дисциплина, заметка…"></label></div></div>
+<div class="print-title"><h1>Учебный ритм · Расписание</h1><p id="printPeriod"></p></div><div class="card"><div class="row between no-print" style="margin-bottom:12px"><h3 id="periodLabel">Занятия</h3><span id="resultCount" class="muted small"></span></div><div class="table-wrap"><table><thead><tr><th>Дата / время</th><th>Дисциплина</th><th>Группа</th><th>Аудитория</th><th>Преподаватель</th><th>Статус</th><th class="actions-column edit-only">Действия</th></tr></thead><tbody id="lessonsBody"></tbody></table></div><div class="empty" id="emptySchedule">Занятий пока нет. Измените фильтры или добавьте первое занятие.</div></div></section>
+<section id="refsView" hidden><h1 style="margin-bottom:20px">Справочники</h1><div id="refsGrid" class="grid2"></div></section><section id="usersView" hidden><div class="row between" style="margin-bottom:20px"><h1>Пользователи</h1><div class="row"><button id="backupBtn">Резервная копия</button><button id="addUser" class="primary">+ Пользователь</button></div></div><div class="note">Администратор управляет всем. Диспетчер — расписанием и справочниками. Преподаватель видит свои занятия, студент — свою группу. Копия содержит хеши паролей: храните её в защищённом месте.</div><div class="card table-wrap"><table><thead><tr><th>Имя / логин</th><th>Роль</th><th>Привязка</th><th>Действия</th></tr></thead><tbody id="usersBody"></tbody></table></div></section><section id="auditView" hidden><h1 style="margin-bottom:20px">Журнал действий</h1><div class="card table-wrap"><table><thead><tr><th>Дата</th><th>Пользователь</th><th>Действие</th></tr></thead><tbody id="auditBody"></tbody></table><p class="muted small" style="margin-top:15px">Последние 100 событий.</p></div></section><footer>Данные сохраняются в браузере (LocalStorage) · Время занятий — местное · <span id="syncLabel"></span></footer></main></div>
+<dialog id="lessonDialog"><form id="lessonForm"><div class="row between"><h2 id="lessonTitle">Новое занятие</h2><button type="button" data-close="lessonDialog" aria-label="Закрыть">×</button></div><div class="form-grid"><label>Дата<input name="date" type="date" min="2000-01-01" max="2100-12-31" required></label><label>Статус<select name="status"><option value="planned">Запланировано</option><option value="cancelled">Отменено</option></select></label><label>Начало<input name="start" type="time" required value="09:00"></label><label>Окончание<input name="end" type="time" required value="10:30"></label><label>Дисциплина<select name="subjectId" required></select></label><label>Группа<select name="groupId" required></select></label><label>Аудитория<select name="roomId" required></select></label><label>Преподаватель<select name="teacherId" required></select></label><label class="span2">Примечание<textarea name="note" maxlength="500" rows="2"></textarea></label></div><div class="note">Пересечение по времени у группы, преподавателя или аудитории блокирует сохранение. Отменённые занятия не занимают время.</div><p class="error" id="lessonError" role="alert"></p><div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" data-close="lessonDialog">Отмена</button><button class="primary" type="submit">Сохранить</button></div></form></dialog>
+<dialog id="userDialog"><form id="userForm"><div class="row between"><h2 id="userTitle">Пользователь</h2><button type="button" data-close="userDialog" aria-label="Закрыть">×</button></div><div class="form-grid"><label>Имя<input name="name" required maxlength="120"></label><label>Логин<input name="login" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]{3,40}" autocomplete="off"></label><label>Роль<select name="role"><option value="dispatcher">Диспетчер</option><option value="student">Студент</option><option value="teacher">Преподаватель</option><option value="admin">Администратор</option></select></label><label>Пароль<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="10–128 символов"></label><label id="userGroupLabel">Группа<select name="groupId"></select></label><label id="userTeacherLabel">Преподаватель<select name="teacherId"></select></label></div><p class="muted small">При редактировании оставьте пароль пустым, чтобы не менять его.</p><p id="userError" class="error" role="alert"></p><div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" data-close="userDialog">Отмена</button><button class="primary" type="submit">Сохранить</button></div></form></dialog>
+<dialog id="refDialog"><form id="refForm"><h2 id="refTitle">Запись справочника</h2><label style="margin:20px 0">Название<input name="name" required maxlength="120"></label><p id="refError" class="error" role="alert"></p><div class="row" style="justify-content:flex-end"><button type="button" data-close="refDialog">Отмена</button><button class="primary" type="submit">Сохранить</button></div></form></dialog>
+<dialog id="passwordDialog"><form id="passwordForm"><h2>Смена пароля</h2><label style="margin-top:20px">Текущий пароль<input name="old" type="password" required maxlength="128" autocomplete="current-password"></label><label style="margin:15px 0">Новый пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><p class="error" id="passwordError" role="alert"></p><div class="row" style="justify-content:flex-end"><button type="button" data-close="passwordDialog">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog><div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roleNames={admin:'Администратор',dispatcher:'Диспетчер',teacher:'Преподаватель',student:'Студент'},kindNames={groups:'Группы',rooms:'Аудитории',teachers:'Преподаватели',subjects:'Дисциплины'};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():('id-'+Math.random().toString(36).slice(2,11));
+
+/* ---- КРИПТОГРАФИЯ (клиентский SHA-256 + salt) ---- */
+async function hashPassword(pwd, salt) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pwd), {name: 'PBKDF2'}, false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', salt: enc.encode(salt), iterations: 50000, hash: 'SHA-256'}, key, 256);
+  return Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+const randomSalt = () => Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b=>b.toString(16).padStart(2,'0')).join('');
+
+/* ---- БАЗА ДАННЫХ В LOCALSTORAGE ---- */
+const DB_KEY = 'rhythm_db_v1';
+const SESSION_KEY = 'rhythm_session_user_id';
+
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e){}
+  return null;
+}
+
+function saveDb(db) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+async function seedDemoData() {
+  const groups = [{id:uid(),name:'ИС-21'},{id:uid(),name:'ИС-22'},{id:uid(),name:'ПИ-21'},{id:uid(),name:'ПИ-22'},{id:uid(),name:'ЭК-21'}];
+  const rooms = [{id:uid(),name:'101'},{id:uid(),name:'202'},{id:uid(),name:'303'},{id:uid(),name:'Лаб-1'},{id:uid(),name:'Лаб-2'}];
+  const teachers = [{id:uid(),name:'Иванова А. В.'},{id:uid(),name:'Петров С. Н.'},{id:uid(),name:'Сидорова Е. М.'},{id:uid(),name:'Козлов Д. А.'},{id:uid(),name:'Морозова Н. П.'}];
+  const subjects = [{id:uid(),name:'Математика'},{id:uid(),name:'Информатика'},{id:uid(),name:'Физика'},{id:uid(),name:'Программирование'},{id:uid(),name:'Базы данных'},{id:uid(),name:'Английский язык'}];
+
+  const mk = async (name, login, password, role, extra={}) => {
+    const salt = randomSalt();
+    return {id:uid(), login, name, role, salt, hash: await hashPassword(password, salt), groupId:'', teacherId:'', ...extra};
+  };
+
+  const users = [
+    await mk('Администратор','admin','admin12345','admin'),
+    await mk('Диспетчер Ольга','dispatcher','dispatcher1','dispatcher'),
+    await mk('Иванова Анна Викторовна','teacher1','teacher12345','teacher',{teacherId:teachers[0].id}),
+    await mk('Петров Сергей Николаевич','teacher2','teacher12345','teacher',{teacherId:teachers[1].id}),
+    await mk('Студент ИС-21','student1','student12345','student',{groupId:groups[0].id}),
+    await mk('Студент ПИ-21','student2','student12345','student',{groupId:groups[2].id}),
+  ];
+
+  const localDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const monday = () => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d; };
+  const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+  const mon = monday();
+  const lessons = [];
+  const A=['09:00','10:30'], B=['11:00','12:30'], C=['13:00','14:30'];
+  const L = (w,day,slot,si,gi,ri,ti,status='planned',note='') => lessons.push({
+    id:uid(), date:localDate(addDays(mon, w*7+day)), start:slot[0], end:slot[1],
+    subjectId:subjects[si].id, groupId:groups[gi].id, roomId:rooms[ri].id, teacherId:teachers[ti].id, status, note
+  });
+
+  for(const w of [0, 1]) {
+    L(w,0,A,0,0,0,0); L(w,0,A,3,2,3,1); L(w,0,A,5,4,1,4);
+    L(w,0,B,1,1,2,2); L(w,0,B,2,3,0,3);
+    L(w,0,C,3,0,4,1); L(w,0,C,0,2,1,0); L(w,0,C,1,4,2,2);
+    L(w,1,A,4,0,3,1); L(w,1,A,0,1,0,0); L(w,1,A,5,3,1,4);
+    L(w,1,B,2,2,2,3); L(w,1,B,0,4,0,0);
+    L(w,1,C,4,1,4,1); L(w,1,C,1,3,1,2);
+    L(w,2,A,1,0,4,2); L(w,2,A,5,2,0,4); L(w,2,A,2,4,2,3);
+    L(w,2,B,3,1,3,1); L(w,2,B,0,3,1,0);
+    L(w,2,C,2,0,0,3); L(w,2,C,4,4,4,1);
+    L(w,3,A,0,0,1,0); L(w,3,A,3,2,3,1); L(w,3,A,5,4,2,4);
+    L(w,3,B,2,1,0,3); L(w,3,B,4,3,4,1);
+    L(w,3,C,3,0,3,1); L(w,3,C,5,1,1,4);
+    L(w,4,A,1,0,0,2); L(w,4,A,3,3,3,1); L(w,4,A,0,4,2,0);
+    L(w,4,B,0,1,1,0); L(w,4,B,4,2,4,1);
+    L(w,4,C,5,0,0,4);
+  }
+  lessons[lessons.length-1].status = 'cancelled';
+  lessons[lessons.length-1].note = 'Перенос по заявлению преподавателя';
+  lessons[lessons.length-3].status = 'cancelled';
+  lessons[lessons.length-3].note = 'Отменено из-за болезни преподавателя';
+
+  const db = {
+    version: 1,
+    refs: {groups, rooms, teachers, subjects},
+    users,
+    lessons,
+    audit: [{at: new Date().toISOString(), user: 'system', action: 'Сгенерированы демонстрационные данные'}]
+  };
+  saveDb(db);
+  return db;
+}
+
+let db = loadDb();
+
+/* ---- ЛОКАЛЬНЫЙ ИНТЕРФЕЙС API ---- */
+function getAuditUser() {
+  const u = getCurrentUser();
+  return u ? u.login : 'system';
+}
+
+function addLog(action) {
+  if (!db.audit) db.audit = [];
+  db.audit.push({at: new Date().toISOString(), user: getAuditUser(), action});
+  db.audit = db.audit.slice(-1000);
+  saveDb(db);
+}
+
+function getCurrentUser() {
+  const uid = localStorage.getItem(SESSION_KEY);
+  if (!uid || !db) return null;
+  return db.users.find(u => u.id === uid) || null;
+}
+
+function safeUser(u) {
+  if (!u) return null;
+  const {salt, hash, ...rest} = u;
+  return rest;
+}
+
+function filterVisibleLessons(u, lessons) {
+  if (!u) return [];
+  if (u.role === 'student') return lessons.filter(l => l.groupId === u.groupId);
+  if (u.role === 'teacher') return lessons.filter(l => l.teacherId === u.teacherId);
+  return lessons;
+}
+
+// Замена вызовов server.js локальными функциями
+async function api(endpoint, method='GET', data={}) {
+  if (!db) {
+    if (endpoint === 'bootstrap') return {setup: true};
+    db = await seedDemoData();
+  }
+
+  const user = getCurrentUser();
+
+  if (endpoint === 'bootstrap') {
+    return {setup: db.users.length === 0};
+  }
+
+  if (endpoint === 'setup' && method === 'POST') {
+    if (db.users.length) throw new Error('Администратор уже создан');
+    if (!data.login || !data.password || data.password.length < 10) throw new Error('Пароль минимум 10 символов');
+    const salt = randomSalt();
+    const newUser = {
+      id: uid(),
+      login: data.login.trim().toLowerCase(),
+      name: data.name.trim(),
+      role: 'admin',
+      salt,
+      hash: await hashPassword(data.password, salt),
+      groupId: '',
+      teacherId: ''
+    };
+    db.users.push(newUser);
+    localStorage.setItem(SESSION_KEY, newUser.id);
+    addLog('Первичная настройка');
+    return {user: safeUser(newUser), csrf: 'client'};
+  }
+
+  if (endpoint === 'login' && method === 'POST') {
+    const login = String(data.login||'').toLowerCase().trim();
+    const u = db.users.find(x => x.login === login);
+    if (!u) throw new Error('Неверный логин или пароль');
+    const h = await hashPassword(data.password||'', u.salt);
+    if (h !== u.hash) throw new Error('Неверный логин или пароль');
+    localStorage.setItem(SESSION_KEY, u.id);
+    return {user: safeUser(u), csrf: 'client'};
+  }
+
+  if (endpoint === 'logout') {
+    localStorage.removeItem(SESSION_KEY);
+    return {ok: true};
+  }
+
+  if (!user) throw new Error('Войдите в систему');
+
+  if (endpoint === 'state') {
+    return {
+      user: safeUser(user),
+      csrf: 'client',
+      refs: db.refs,
+      lessons: filterVisibleLessons(user, db.lessons),
+      users: user.role === 'admin' ? db.users.map(safeUser) : [],
+      audit: ['admin', 'dispatcher'].includes(user.role) ? db.audit.slice(-100).reverse() : []
+    };
+  }
+
+  if (endpoint === 'password' && method === 'POST') {
+    const h = await hashPassword(data.old || '', user.salt);
+    if (h !== user.hash) throw new Error('Старый пароль неверен');
+    if (!data.password || data.password.length < 10) throw new Error('Новый пароль: от 10 символов');
+    user.salt = randomSalt();
+    user.hash = await hashPassword(data.password, user.salt);
+    saveDb(db);
+    addLog('Смена пароля');
+    return {ok: true};
+  }
+
+  // Маршруты уроков: lessons, lessons/:id
+  const parts = endpoint.split('/');
+  if (parts[0] === 'lessons') {
+    if (!['admin','dispatcher'].includes(user.role)) throw new Error('Недостаточно прав');
+    const id = parts[1];
+
+    if (method === 'POST') {
+      const l = validateLesson(data);
+      db.lessons.push(l);
+      saveDb(db);
+      addLog('Добавлено занятие ' + l.date + ' ' + l.start);
+      return l;
+    }
+    if (method === 'PUT') {
+      const idx = db.lessons.findIndex(x => x.id === id);
+      if (idx < 0) throw new Error('Занятие не найдено');
+      const l = validateLesson(data, id);
+      db.lessons[idx] = l;
+      saveDb(db);
+      addLog('Изменено занятие ' + id);
+      return l;
+    }
+    if (method === 'DELETE') {
+      db.lessons = db.lessons.filter(x => x.id !== id);
+      saveDb(db);
+      addLog('Удалено занятие ' + id);
+      return {ok: true};
+    }
+  }
+
+  // Маршруты справочников: refs/:kind, refs/:kind/:id
+  if (parts[0] === 'refs') {
+    if (!['admin','dispatcher'].includes(user.role)) throw new Error('Недостаточно прав');
+    const kind = parts[1], rid = parts[2];
+    const list = db.refs[kind];
+    if (!list) throw new Error('Справочник не найден');
+
+    if (method === 'POST' || method === 'PUT') {
+      const name = String(data.name||'').trim();
+      if (!name) throw new Error('Название обязательно');
+      if (list.some(r => r.name.toLowerCase() === name.toLowerCase() && r.id !== rid)) {
+        throw new Error('Название уже существует');
+      }
+      if (method === 'PUT') {
+        const item = list.find(r => r.id === rid);
+        if (!item) throw new Error('Запись не найдена');
+        item.name = name;
+      } else {
+        list.push({id: uid(), name});
+      }
+      saveDb(db);
+      addLog('Изменён справочник ' + kind);
+      return {ok: true};
+    }
+
+    if (method === 'DELETE') {
+      const keyMap = {groups:'groupId', rooms:'roomId', teachers:'teacherId', subjects:'subjectId'};
+      const k = keyMap[kind];
+      if (db.lessons.some(l => l[k] === rid) || db.users.some(u => u[k] === rid)) {
+        throw new Error('Запись используется в расписании или учётной записи');
+      }
+      db.refs[kind] = list.filter(r => r.id !== rid);
+      saveDb(db);
+      addLog('Удалена запись ' + kind);
+      return {ok: true};
+    }
+  }
+
+  // Маршруты пользователей: users, users/:id
+  if (parts[0] === 'users') {
+    if (user.role !== 'admin') throw new Error('Только для администратора');
+    const id = parts[1];
+
+    if (method === 'POST') {
+      const login = String(data.login||'').trim().toLowerCase();
+      if (db.users.some(u => u.login === login)) throw new Error('Логин уже существует');
+      if (!data.password || data.password.length < 10) throw new Error('Пароль: минимум 10 символов');
+      const salt = randomSalt();
+      const u = {
+        id: uid(),
+        login,
+        name: data.name.trim(),
+        role: data.role,
+        salt,
+        hash: await hashPassword(data.password, salt),
+        groupId: data.role === 'student' ? data.groupId : '',
+        teacherId: data.role === 'teacher' ? data.teacherId : ''
+      };
+      db.users.push(u);
+      saveDb(db);
+      addLog('Создан пользователь ' + u.login);
+      return safeUser(u);
+    }
+
+    if (method === 'PUT') {
+      const idx = db.users.findIndex(x => x.id === id);
+      if (idx < 0) throw new Error('Пользователь не найден');
+      const target = db.users[idx];
+      const login = String(data.login||'').trim().toLowerCase();
+      if (db.users.some(u => u.login === login && u.id !== id)) throw new Error('Логин уже существует');
+      if (id === user.id && data.role !== 'admin') throw new Error('Нельзя понизить собственную роль');
+
+      target.login = login;
+      target.name = data.name.trim();
+      target.role = data.role;
+      target.groupId = data.role === 'student' ? data.groupId : '';
+      target.teacherId = data.role === 'teacher' ? data.teacherId : '';
+
+      if (data.password) {
+        if (data.password.length < 10) throw new Error('Пароль: минимум 10 символов');
+        target.salt = randomSalt();
+        target.hash = await hashPassword(data.password, target.salt);
+      }
+      saveDb(db);
+      addLog('Изменён пользователь ' + target.login);
+      return safeUser(target);
+    }
+
+    if (method === 'DELETE') {
+      if (id === user.id) throw new Error('Нельзя удалить собственную учётную запись');
+      db.users = db.users.filter(x => x.id !== id);
+      saveDb(db);
+      addLog('Удалён пользователь ' + id);
+      return {ok: true};
+    }
+  }
+
+  if (endpoint === 'backup') {
+    if (user.role !== 'admin') throw new Error('Только для администратора');
+    return db;
+  }
+
+  throw new Error('Действие не поддерживается');
+}
+
+function validateLesson(b, id='') {
+  const date = b.date, start = b.start, end = b.end;
+  if (!date || !start || !end) throw new Error('Заполните дату и время');
+  if (start >= end) throw new Error('Окончание должно быть позже начала');
+  const l = {
+    id: id || uid(),
+    date, start, end,
+    groupId: b.groupId,
+    roomId: b.roomId,
+    teacherId: b.teacherId,
+    subjectId: b.subjectId,
+    status: b.status === 'cancelled' ? 'cancelled' : 'planned',
+    note: typeof b.note === 'string' ? b.note.trim().slice(0, 500) : ''
+  };
+
+  if (l.status !== 'cancelled') {
+    for (const x of db.lessons) {
+      if (x.id === id || x.status === 'cancelled' || x.date !== date) continue;
+      if (!(start < x.end && end > x.start)) continue;
+      if (l.roomId === x.roomId) throw new Error('Аудитория уже занята в ' + x.start + '–' + x.end);
+      if (l.teacherId === x.teacherId) throw new Error('Преподаватель уже занят в ' + x.start + '–' + x.end);
+      if (l.groupId === x.groupId) throw new Error('Группа уже занята в ' + x.start + '–' + x.end);
+    }
+  }
+  return l;
+}
+
+/* ---- ИНТЕРФЕЙС И ВЗАИМОДЕЙСТВИЕ ---- */
+let state=null,csrf='',isSetup=false,editLessonId='',editUserId='',refKind='',refId='',toastTimer,loading=false;
+
+try{document.body.classList.toggle('dark',localStorage.getItem('rhythm-theme')==='dark')}catch{}
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('rhythm-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}};
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
+
+const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function week(date=new Date()){const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);$('fromDate').value=localDate(d);d.setDate(d.getDate()+6);$('toDate').value=localDate(d)}
+function shiftWeek(n){const d=new Date(($('fromDate').value||localDate(new Date()))+'T12:00:00');d.setDate(d.getDate()+n*7);week(d);renderSchedule()}
+function nice(d){return new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'2-digit',month:'short',weekday:'short'})}
+function name(kind,id){return state.refs[kind].find(x=>x.id===id)?.name||'—'}
+function options(el,kind,empty=true){const current=el.value;el.innerHTML=(empty?'<option value="">Все</option>':'<option value="" disabled>Выберите…</option>')+state.refs[kind].map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');if([...el.options].some(x=>x.value===current))el.value=current;else el.value=''}
+function isEditor(){return ['admin','dispatcher'].includes(state?.user.role)}
+
+async function refresh(){
+  if(loading)return;
+  loading=true;
+  try{
+    state=await api('state');
+    csrf=state.csrf;
+    render();
+    $('connection').textContent='';
+    $('syncLabel').textContent='Сохранено локально в '+new Date().toLocaleTimeString('ru-RU');
+  } finally {
+    loading=false;
+  }
+}
+
+function render(){
+  const u=state.user;
+  $('authView').hidden=true;
+  $('app').hidden=false;
+  $('userLabel').textContent=u.name+' · '+roleNames[u.role];
+  document.querySelectorAll('.edit-only').forEach(x=>x.hidden=!isEditor());
+  document.querySelectorAll('.admin-only').forEach(x=>x.hidden=u.role!=='admin');
+  if(!isEditor())showView('schedule');
+  for(const[id,k]of [['filterGroup','groups'],['filterTeacher','teachers'],['filterRoom','rooms'],['filterSubject','subjects']])options($(id),k);
+  $('filterGroup').disabled=u.role==='student';
+  $('filterTeacher').disabled=u.role==='teacher';
+  if(u.role==='student')$('filterGroup').value=u.groupId;
+  if(u.role==='teacher')$('filterTeacher').value=u.teacherId;
+  renderSchedule();
+  if(isEditor())renderRefs();
+  if(u.role==='admin')renderUsers();
+  $('auditBody').innerHTML=state.audit.map(a=>`<tr><td>${esc(new Date(a.at).toLocaleString('ru-RU'))}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td></tr>`).join('');
+}
+
+function selected(){
+  if(!state)return[];
+  const from=$('fromDate').value,to=$('toDate').value,q=$('search').value.toLowerCase().trim();
+  if(from&&to&&from>to)return[];
+  return state.lessons.filter(l=>(!from||l.date>=from)&&(!to||l.date<=to)&&(!$('filterGroup').value||l.groupId===$('filterGroup').value)&&(!$('filterTeacher').value||l.teacherId===$('filterTeacher').value)&&(!$('filterRoom').value||l.roomId===$('filterRoom').value)&&(!$('filterSubject').value||l.subjectId===$('filterSubject').value)&&(!$('filterStatus').value||l.status===$('filterStatus').value)&&(!q||[name('groups',l.groupId),name('rooms',l.roomId),name('teachers',l.teacherId),name('subjects',l.subjectId),l.note].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+}
+
+function renderSchedule(){
+  if(!state)return;
+  const list=selected();
+  $('statLessons').textContent=list.length;
+  $('statGroups').textContent=new Set(list.map(l=>l.groupId)).size;
+  $('statRooms').textContent=new Set(list.map(l=>l.roomId)).size;
+  $('emptySchedule').hidden=!!list.length;
+  $('resultCount').textContent=list.length+' занятий';
+  const period=[$('fromDate').value,$('toDate').value].join(' — ');
+  $('periodLabel').textContent=period;
+  $('printPeriod').textContent=period+' · '+state.user.name;
+  $('lessonsBody').innerHTML=list.map(l=>`<tr class="${l.status==='cancelled'?'cancelled':''}"><td><strong>${esc(nice(l.date))}</strong><br><span class="muted">${esc(l.start)}–${esc(l.end)}</span></td><td><strong>${esc(name('subjects',l.subjectId))}</strong>${l.note?`<br><span class="muted small" style="white-space:normal;display:inline-block;max-width:280px">${esc(l.note)}</span>`:''}</td><td><span class="badge">${esc(name('groups',l.groupId))}</span></td><td>${esc(name('rooms',l.roomId))}</td><td>${esc(name('teachers',l.teacherId))}</td><td><span class="badge">${l.status==='cancelled'?'Отменено':'Запланировано'}</span></td>${isEditor()?`<td class="actions-column"><div class="actions"><button data-edit-lesson="${l.id}">Изменить</button><button class="danger" data-delete-lesson="${l.id}">Удалить</button></div></td>`:''}</tr>`).join('');
+}
+
+function showView(v){for(const key of ['schedule','refs','users','audit'])$(key+'View').hidden=key!==v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+for(const id of ['fromDate','toDate','filterGroup','filterTeacher','filterRoom','filterSubject','filterStatus','search'])$(id).addEventListener('input',renderSchedule);
+$('prevWeek').onclick=()=>shiftWeek(-1);$('nextWeek').onclick=()=>shiftWeek(1);$('thisWeek').onclick=()=>{week();renderSchedule()};$('todayBtn').onclick=()=>{$('fromDate').value=$('toDate').value=localDate(new Date());renderSchedule()};$('resetFilters').onclick=()=>{week();for(const id of ['filterGroup','filterTeacher','filterRoom','filterSubject','filterStatus','search'])$(id).value='';render()};$('refreshBtn').onclick=()=>refresh().catch(e=>toast(e.message));
+
+function openLesson(id=''){
+  editLessonId=id;
+  const f=$('lessonForm');
+  f.reset();
+  $('lessonError').textContent='';
+  $('lessonTitle').textContent=id?'Редактирование занятия':'Новое занятие';
+  for(const[field,k]of [['groupId','groups'],['roomId','rooms'],['teacherId','teachers'],['subjectId','subjects']])options(f.elements[field],k,false);
+  f.elements.date.value=$('fromDate').value||localDate(new Date());
+  if(id){
+    const l=state.lessons.find(l=>l.id===id);
+    for(const[k,v]of Object.entries(l))if(f.elements[k])f.elements[k].value=v;
+  }
+  $('lessonDialog').showModal();
+}
+
+$('addLesson').onclick=()=>{
+  if(Object.values(state.refs).some(a=>!a.length))return toast('Сначала заполните все четыре справочника');
+  openLesson();
+};
+
+async function submitForm(form,errorId,fn){
+  const btn=form.querySelector('[type=submit]');
+  btn.disabled=true;
+  $(errorId).textContent='';
+  try{
+    await fn(Object.fromEntries(new FormData(form)));
+  }catch(e){
+    $(errorId).textContent=e.message;
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+$('lessonForm').onsubmit=e=>{
+  e.preventDefault();
+  submitForm(e.target,'lessonError',async b=>{
+    await api('lessons'+(editLessonId?'/'+editLessonId:''),editLessonId?'PUT':'POST',b);
+    $('lessonDialog').close();
+    await refresh();
+    toast('Занятие сохранено');
+  });
+};
+
+function renderRefs(){
+  $('refsGrid').innerHTML=Object.entries(kindNames).map(([k,title])=>`<div class="card"><div class="row between"><h2>${title}</h2><button data-add-ref="${k}">+ Добавить</button></div>${state.refs[k].map(r=>`<div class="list-item"><span>${esc(r.name)}</span><div class="actions"><button data-edit-ref="${k}" data-id="${r.id}">Изменить</button><button class="danger" data-delete-ref="${k}" data-id="${r.id}">Удалить</button></div></div>`).join('')||'<p class="empty">Нет записей</p>'}</div>`).join('');
+}
+
+function openRef(k,id=''){
+  refKind=k;refId=id;
+  $('refForm').reset();
+  $('refError').textContent='';
+  $('refTitle').textContent=kindNames[k]+(id?' · Изменение':' · Новая запись');
+  if(id)$('refForm').elements.name.value=name(k,id);
+  $('refDialog').showModal();
+}
+
+$('refForm').onsubmit=e=>{
+  e.preventDefault();
+  submitForm(e.target,'refError',async b=>{
+    await api('refs/'+refKind+(refId?'/'+refId:''),refId?'PUT':'POST',b);
+    $('refDialog').close();
+    await refresh();
+    toast('Справочник сохранён');
+  });
+};
+
+function renderUsers(){
+  $('usersBody').innerHTML=state.users.map(u=>`<tr><td><strong>${esc(u.name)}</strong><br><span class="muted small">${esc(u.login)}</span></td><td>${roleNames[u.role]}</td><td>${esc(u.role==='student'?name('groups',u.groupId):u.role==='teacher'?name('teachers',u.teacherId):'Все группы')}</td><td><div class="actions"><button data-edit-user="${u.id}">Изменить</button>${u.id!==state.user.id?`<button class="danger" data-delete-user="${u.id}">Удалить</button>`:''}</div></td></tr>`).join('');
+}
+
+function userRole(){
+  const f=$('userForm'),r=f.elements.role.value;
+  $('userGroupLabel').hidden=r!=='student';
+  $('userTeacherLabel').hidden=r!=='teacher';
+  f.elements.groupId.required=r==='student';
+  f.elements.teacherId.required=r==='teacher';
+}
+
+function openUser(id=''){
+  editUserId=id;
+  const f=$('userForm');
+  f.reset();
+  $('userError').textContent='';
+  $('userTitle').textContent=id?'Изменить пользователя':'Новый пользователь';
+  options(f.elements.groupId,'groups',false);
+  options(f.elements.teacherId,'teachers',false);
+  f.elements.password.required=!id;
+  if(id){
+    const u=state.users.find(u=>u.id===id);
+    for(const[k,v]of Object.entries(u))if(f.elements[k])f.elements[k].value=v;
+  }
+  userRole();
+  $('userDialog').showModal();
+}
+
+$('addUser').onclick=()=>openUser();
+$('userForm').elements.role.onchange=userRole;
+$('userForm').onsubmit=e=>{
+  e.preventDefault();
+  submitForm(e.target,'userError',async b=>{
+    await api('users'+(editUserId?'/'+editUserId:''),editUserId?'PUT':'POST',b);
+    $('userDialog').close();
+    await refresh();
+    toast('Пользователь сохранён');
+  });
+};
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  try{
+    if(d.close)$(d.close).close();
+    if(d.editLesson)openLesson(d.editLesson);
+    if(d.deleteLesson&&confirm('Удалить это занятие?')){await api('lessons/'+d.deleteLesson,'DELETE');await refresh()}
+    if(d.addRef)openRef(d.addRef);
+    if(d.editRef)openRef(d.editRef,d.id);
+    if(d.deleteRef&&confirm('Удалить запись из справочника?')){await api('refs/'+d.deleteRef+'/'+d.id,'DELETE');await refresh()}
+    if(d.editUser)openUser(d.editUser);
+    if(d.deleteUser&&confirm('Удалить пользователя?')){await api('users/'+d.deleteUser,'DELETE');await refresh()}
+  }catch(err){
+    toast(err.message);
+  }
+});
+
+$('authForm').onsubmit=e=>{
+  e.preventDefault();
+  submitForm(e.target,'authError',async b=>{
+    await api(isSetup?'setup':'login','POST',b);
+    e.target.reset();
+    await refresh();
+    isSetup=false;
+    $('setupName').hidden=true;
+    $('setupHint').hidden=true;
+    $('authTitle').textContent='Вход в систему';
+    $('authForm').elements.password.minLength=1;
+    $('authForm').querySelector('button').textContent='Войти';
+  });
+};
+
+$('logoutBtn').onclick=async()=>{
+  try{
+    await api('logout','POST');
+    state=null;
+    $('app').hidden=true;
+    $('authView').hidden=false;
+    $('authError').textContent='';
+    $('authHint').textContent='Расписание занятий в одном месте';
+  }catch(e){
+    toast(e.message);
+  }
+};
+
+$('passwordBtn').onclick=()=>{$('passwordForm').reset();$('passwordError').textContent='';$('passwordDialog').showModal()};
+$('passwordForm').onsubmit=e=>{
+  e.preventDefault();
+  submitForm(e.target,'passwordError',async b=>{
+    await api('password','POST',b);
+    $('passwordDialog').close();
+    toast('Пароль изменён');
+  });
+};
+
+function download(content,type,filename){
+  const u=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');
+  a.href=u;
+  a.download=filename;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+
+$('printBtn').onclick=()=>window.print();
+$('jsonBtn').onclick=()=>download(JSON.stringify({exportedAt:new Date().toISOString(),refs:state.refs,lessons:selected()},null,2),'application/json','schedule.json');
+
+function ical(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function fold(line){const out=[];let s='',len=0;for(const c of line){const n=new TextEncoder().encode(c).length;if(len+n>74){out.push(s);s=' ';len=1}s+=c;len+=n}out.push(s);return out.join('\r\n')}
+
+$('icsBtn').onclick=()=>{
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Uchebny Ritm//RU','CALSCALE:GREGORIAN'];
+  for(const l of selected()){
+    const dt=t=>l.date.replaceAll('-','')+'T'+t.replace(':','')+'00';
+    lines.push('BEGIN:VEVENT','UID:'+l.id+'@uchebny-ritm','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+dt(l.start),'DTEND:'+dt(l.end),'SUMMARY:'+ical(name('subjects',l.subjectId)+' · '+name('groups',l.groupId)),'LOCATION:'+ical('Аудитория '+name('rooms',l.roomId)),'DESCRIPTION:'+ical(name('teachers',l.teacherId)+(l.note?'\n'+l.note:'')),'STATUS:'+(l.status==='cancelled'?'CANCELLED':'CONFIRMED'),'END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  download(lines.map(fold).join('\r\n')+'\r\n','text/calendar;charset=utf-8','schedule.ics');
+};
+
+$('backupBtn').onclick=async()=>{
+  try{
+    download(JSON.stringify(await api('backup'),null,2),'application/json','backup-'+localDate(new Date())+'.json');
+  }catch(e){
+    toast(e.message);
+  }
+};
+
+week();
+(async()=>{
+  try{
+    const boot=await api('bootstrap');
+    isSetup=boot.setup;
+    if(isSetup){
+      $('authTitle').textContent='Первый запуск';
+      $('authHint').textContent='Создайте администратора сайта';
+      $('setupName').hidden=false;
+      $('setupName').querySelector('input').required=true;
+      $('setupHint').hidden=false;
+      $('authForm').elements.password.minLength=10;
+      $('authForm').elements.password.autocomplete='new-password';
+      $('authForm').querySelector('button').textContent='Создать и войти';
+    } else {
+      try {
+        await refresh();
+      } catch(e) {
+        if(e.message!=='Войдите в систему') $('authError').textContent=e.message;
+      }
+    }
+  }catch(e){
+    $('authError').textContent='Ошибка инициализации приложения: '+e.message;
+  }
+})();
+</script></body></html>
